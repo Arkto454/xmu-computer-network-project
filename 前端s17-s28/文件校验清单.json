@@ -9,7 +9,7 @@
   },
   {
     "path": "miniprogram/app.js",
-    "sha256": "5bb60b69f3df4ea63e6a09468511ac8d13f4901e80cad2f3aac93350ce560ea1"
+    "sha256": "7d27c94b34eaff5b6bc25bc593798ab421417b887795a6aa2a96c17f3ae4bed0"
   },
   {
     "path": "miniprogram/app.json",
@@ -241,7 +241,7 @@
   },
   {
     "path": "miniprogram/pages/scan-confirm/index.js",
-    "sha256": "0dd13589a484dd36c22fe0b378ab1b17747a73bd5345733313dccef458b719c1"
+    "sha256": "a240f38b2714306659dfe90698aac54d7d928bd42f710bdaec82b5d1e5b84804"
   },
   {
     "path": "miniprogram/pages/scan-confirm/index.json",
@@ -249,7 +249,7 @@
   },
   {
     "path": "miniprogram/pages/scan-confirm/index.wxml",
-    "sha256": "9c46e83164a8882f0ddb98853f3d19562803803c23bc796b597db42e5587e23e"
+    "sha256": "e927ec117f4d379984cfeb92fb6f6e3d08ae403f2e27cc9cdf8a1f1d9233e3e7"
   },
   {
     "path": "miniprogram/pages/scan-confirm/index.wxss",
@@ -257,7 +257,7 @@
   },
   {
     "path": "miniprogram/pages/task-detail/index.js",
-    "sha256": "e40aff59cc3a9c53ab29e24148afebb43efe81623b4b0b46adfe69ff2811be82"
+    "sha256": "046b0c609b4e8d12e55d048fcb1eb3689fadd4fa45476c793bc341afdb4f27ef"
   },
   {
     "path": "miniprogram/pages/task-detail/index.json",
@@ -285,7 +285,7 @@
   },
   {
     "path": "miniprogram/services/delivery-confirmation.js",
-    "sha256": "05a98507e565862baca360703e31a2aa31c5736b54bff547f9dbef7e9b831ad9"
+    "sha256": "1d628d8a60f3243daa76de6e7c9619b0f86e47ce08b0b95b9168f90c71a84d05"
   },
   {
     "path": "miniprogram/services/delivery.js",
@@ -297,7 +297,7 @@
   },
   {
     "path": "miniprogram/services/index.js",
-    "sha256": "e9978ddc1458c6dbd7db7ac6d4200f02074cd9399a6bb8afdfce47a4d9265c41"
+    "sha256": "0714518dd4bbf9a06fdd3c80aa10828b3eba1df66d92705a4d66bf7c06748319"
   },
   {
     "path": "miniprogram/services/mock.js",
@@ -313,7 +313,7 @@
   },
   {
     "path": "miniprogram/services/real-tasks.js",
-    "sha256": "d55b01ba45bf6067dfb157b9ab951079573e5d404757ac7ff95d7e7aaa142dbf"
+    "sha256": "695eb39508a467655bc4ce4e7a67feb2092012595a24dcd4663fd9fb9493e599"
   },
   {
     "path": "miniprogram/services/real.js",
@@ -330,6 +330,10 @@
   {
     "path": "miniprogram/services/settlement.js",
     "sha256": "bc70c54da7f1d2f61c5c28be3d2c990cc545857da9f1f84aadbcc27d172371ca"
+  },
+  {
+    "path": "miniprogram/services/task-notices.js",
+    "sha256": "2ce4a6bc51fb25cf73eec8c605b0dc6742a73f1fb4bc59d622b07d31d2343ee3"
   },
   {
     "path": "miniprogram/sitemap.json",
@@ -369,7 +373,7 @@
   },
   {
     "path": "miniprogram/utils/scaffold.js",
-    "sha256": "05c5f426e1aaadff507997ce1c5d3d4834eb2fdf1e82143dbe34803fe5c2a1cf"
+    "sha256": "93497dc2af458bcf8f206294450832f2886073cbe2bace3a85605c889b078c98"
   },
   {
     "path": "miniprogram/utils/session.js",
@@ -389,7 +393,7 @@
   },
   {
     "path": "README.md",
-    "sha256": "10a4437410fe1cdfbae89b90d4e73744996ac70c7fa24a8c942154042debb8dd"
+    "sha256": "2c375320e495b1e12b466eaebd3afda56646a81a9e26ff1c7a5dd69683a63d9c"
   },
   {
     "path": "S17-接单接口/编译检查.json",
@@ -657,7 +661,7 @@
   },
   {
     "path": "S28-记录/开始这里.md",
-    "sha256": "f88cdc688e458ae3d9e635c11af31ff79004785c9dac7595be840a335b276f1a"
+    "sha256": "f2c88660ae458cd613d943b58bfd857579259c52fa93234999a8a9b86d55e90d"
   },
   {
     "path": "S28-记录/执行表检查.json",
@@ -693,23 +697,79 @@
   },
   {
     "path": "前端开发任务卡.md",
-    "sha256": "601ff9908e0fafbbffaeb418739ed9487eaac3f6b24678e8c23a9eccfc4a9742"
+    "sha256": "21e339a446d12a30c80df3c0be8c6c3273248bdda2180de799c541b1300b647f"
   },
   {
     "path": "前端开发执行表.xlsx",
-    "sha256": "2565c5f97b59c0dbfe46b4bc14541f1a6f6931df1aab305f4b161b472897dd9d"
+    "sha256": "6fabe8b90cdabcfa94117eaad5ec1ecf1564460e8a82cd65ffc017890edf1f35"
   },
   {
     "path": "前端开发进度.md",
-    "sha256": "48db4493fce5ea4a28a65b2f38a08a4134581202e2060b6415d0b9d073348040"
+    "sha256": "e6ab07fdd77ffdfe47e8d7f853869c46e02d89aadb623daa9485ddf22de9c1ce"
   },
   {
     "path": "后端交付进展-20261124.md",
     "sha256": "a84e7a641fa49c47e13637ba8a997b7ae723a7ab923e3a7dbd8722ac9d0235cb"
   },
   {
+    "path": "后端更新核对-20261129/兼容性核对.json",
+    "sha256": "d8f4d3f3bbdacdb8ea78195d54deefd2e44e0676f9b9270ce6d89726afaac7a0"
+  },
+  {
+    "path": "后端更新核对-20261129/同步核对.json",
+    "sha256": "f6d5e67a02845b94dcbca135348cc91f508c70210b8b3721cfafae63dc2324db"
+  },
+  {
+    "path": "后端更新核对-20261129/对齐结论与接续步骤.md",
+    "sha256": "249cc681297c819e41a082e4a1469c9c425065c1848ad5d40dbbd6b3943b8981"
+  },
+  {
+    "path": "新版确认与关闭兼容-20261129/历史回归汇总.json",
+    "sha256": "1a87280f4d69740e9e47fa8685e5289cc501b7a774cc28d725966f193d64a131"
+  },
+  {
+    "path": "新版确认与关闭兼容-20261129/实施说明.md",
+    "sha256": "a883cf127cc862769c380df78a61c6ec35c2873c34b29497305f43e708216430"
+  },
+  {
+    "path": "新版确认与关闭兼容-20261129/执行表检查.json",
+    "sha256": "58cb6788a09c580282548e0b6276c2d00ef25da578b636fa4e7fbc0a0274d21a"
+  },
+  {
+    "path": "新版确认与关闭兼容-20261129/收尾核验.json",
+    "sha256": "dbfb9a25a4916ce803b7a4aeb8020c36735b20adb1d4cf8b7c15dde278033218"
+  },
+  {
+    "path": "新版确认与关闭兼容-20261129/改动清单.json",
+    "sha256": "abf33da36e139ae55fb3303811e5b4282e6a459c8b7b03e54cc94be84cd1ea89"
+  },
+  {
+    "path": "新版确认与关闭兼容-20261129/编译检查.json",
+    "sha256": "7dc345a16dc65da73093b069cc00186ed009e11a0639796dae0bcae8b1f81619"
+  },
+  {
+    "path": "新版确认与关闭兼容-20261129/自动检查.json",
+    "sha256": "edf6111622054c6ef9fe053bdf2272874a2a0ddd3e84b6025cfcfcf515f39c01"
+  },
+  {
+    "path": "新版确认与关闭兼容-20261129/行为检查.cjs",
+    "sha256": "b2161c7fc3b81ee8326d55e98f2315bb6c29702457840fc142d1feeebf5b99dc"
+  },
+  {
+    "path": "新版确认与关闭兼容-20261129/通知检查.cjs",
+    "sha256": "58d9bc818c945f9b350f445989da51fd5079f8a8f89f7a279661967a03c81885"
+  },
+  {
+    "path": "新版确认与关闭兼容-20261129/通知检查.json",
+    "sha256": "5512f87453b9a1b573734486af9e7e456a1bf04ba539b63ba4a6c970347f09b6"
+  },
+  {
+    "path": "新版确认与关闭兼容-20261129/页面检查辅助.cjs",
+    "sha256": "f37a8f31c55b06ef31e02b70a87f5ffee9d120700e09e80da51e385040ab2f4d"
+  },
+  {
     "path": "校园互助跑腿系统前端设计计划.md",
-    "sha256": "84b2f1ab2bc7548a3d1dc0263c135484971cfa3eee80653c90c179b58dc7cb77"
+    "sha256": "7cbce6630bba79b06d9d61539c9214080be8ac2ba313ffed48450f94b8804271"
   },
   {
     "path": "需求对齐记录-v0.3.md",

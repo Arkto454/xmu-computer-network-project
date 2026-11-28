@@ -43,6 +43,10 @@ Page(createScaffold({
         if(!detail||detail.id!==this.data.taskId||typeof detail.status!=='string')throw Error('Invalid detail')
         const policy=presentTask(detail,captured.authenticated),task={}
         if(!this.data.isMock){policy.canLogin=false;if(policy.known)policy.message=policy.terminal?'任务已结束，交接信息已隐藏。':detail.deliveryPaused?'取消申请正在审核，交付暂停。':'请按实际交接进度操作；发布者扫码核对后，再单独确认完成。'}
+        if(!this.data.isMock&&!policy.terminal&&detail.confirmation&&detail.confirmation.outcome==='PENDING'){
+          policy.message='交付确认正在处理中，请查看确认进度；最终结果以服务端查询为准。'
+          policy.actions.forEach(action=>{if(action.key==='scan'){action.label='查看确认进度';action.note='只查询已提交的确认结果，不会重新扫码或重复提交。'}})
+        }
         ;['id','title','typeName','pickupLocation','deliveryLocation','rewardText','deadlineText','description','overdue','closeReason','closedAtText','closureMessage','settlementStatus','ownerLabel','runnerLabel'].forEach(key=>{task[key]=detail[key]==null?'':detail[key]})
         task.statusText=policy.statusLabel
         task.phaseRecords=Array.isArray(detail.phaseRecords)?detail.phaseRecords.map((record,index)=>({key:String(index),label:String(record.label||''),timeText:String(record.timeText||'')})):[]

@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-29",
+  "main": "C:\\Users\\23997\\Documents\\Code\\campus-errand\\miniprogram",
+  "files": [
+    {
+      "path": "app.js",
+      "new": false,
+      "before": "5bb60b69f3df4ea63e6a09468511ac8d13f4901e80cad2f3aac93350ce560ea1",
+      "after": "7d27c94b34eaff5b6bc25bc593798ab421417b887795a6aa2a96c17f3ae4bed0"
+    },
+    {
+      "path": "services/delivery-confirmation.js",
+      "new": false,
+      "before": "05a98507e565862baca360703e31a2aa31c5736b54bff547f9dbef7e9b831ad9",
+      "after": "1d628d8a60f3243daa76de6e7c9619b0f86e47ce08b0b95b9168f90c71a84d05"
+    },
+    {
+      "path": "services/index.js",
+      "new": false,
+      "before": "e9978ddc1458c6dbd7db7ac6d4200f02074cd9399a6bb8afdfce47a4d9265c41",
+      "after": "0714518dd4bbf9a06fdd3c80aa10828b3eba1df66d92705a4d66bf7c06748319"
+    },
+    {
+      "path": "services/real-tasks.js",
+      "new": false,
+      "before": "d55b01ba45bf6067dfb157b9ab951079573e5d404757ac7ff95d7e7aaa142dbf",
+      "after": "695eb39508a467655bc4ce4e7a67feb2092012595a24dcd4663fd9fb9493e599"
+    },
+    {
+      "path": "services/task-notices.js",
+      "new": true,
+      "before": null,
+      "after": "2ce4a6bc51fb25cf73eec8c605b0dc6742a73f1fb4bc59d622b07d31d2343ee3"
+    },
+    {
+      "path": "utils/scaffold.js",
+      "new": false,
+      "before": "05c5f426e1aaadff507997ce1c5d3d4834eb2fdf1e82143dbe34803fe5c2a1cf",
+      "after": "93497dc2af458bcf8f206294450832f2886073cbe2bace3a85605c889b078c98"
+    },
+    {
+      "path": "pages/scan-confirm/index.js",
+      "new": false,
+      "before": "0dd13589a484dd36c22fe0b378ab1b17747a73bd5345733313dccef458b719c1",
+      "after": "a240f38b2714306659dfe90698aac54d7d928bd42f710bdaec82b5d1e5b84804"
+    },
+    {
+      "path": "pages/scan-confirm/index.wxml",
+      "new": false,
+      "before": "9c46e83164a8882f0ddb98853f3d19562803803c23bc796b597db42e5587e23e",
+      "after": "e927ec117f4d379984cfeb92fb6f6e3d08ae403f2e27cc9cdf8a1f1d9233e3e7"
+    },
+    {
+      "path": "pages/task-detail/index.js",
+      "new": false,
+      "before": "e40aff59cc3a9c53ab29e24148afebb43efe81623b4b0b46adfe69ff2811be82",
+      "after": "046b0c609b4e8d12e55d048fcb1eb3689fadd4fa45476c793bc341afdb4f27ef"
+    }
+  ],
+  "installed": true,
+  "configurationChanged": false,
+  "backendRuntimeChanged": false,
+  "controlledCases": 262,
+  "acceptedStages": 13
+}

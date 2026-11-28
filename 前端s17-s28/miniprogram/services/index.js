@@ -38,6 +38,7 @@ function createServices(options) {
       revokeDeliveryCode(taskId, userId, version) { return invokeTask(provider, 'revokeDeliveryCode', [taskId, userId, version]) },
       verifyDeliveryCode(taskId, userId, payload) { return invokeTask(provider, 'verifyDeliveryCode', [taskId, userId, payload]) },
       confirmCompletion(taskId, userId, payload) { return invokeTask(provider, 'confirmCompletion', [taskId, userId, payload]) },
+      getConfirmation(taskId, userId) { return invokeTask(provider, 'getConfirmation', [taskId, userId]) },
       getDeliveryCode(taskId, userId) {
         if (!isTaskId(taskId)) return Promise.reject(new ServiceError('validation', '缺少有效任务编号。'))
         return invokeTask(provider, 'getDeliveryCode', [taskId, userId])

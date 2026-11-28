@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-29",
+  "cases": [
+    {
+      "name": "202/PENDING识别受理，200旧版即时完成仍兼容",
+      "status": "passed"
+    },
+    {
+      "name": "五类结果与空查询均可读取，查询仅GET且不带扫码内容",
+      "status": "passed"
+    },
+    {
+      "name": "拒绝错误任务、未知结果、时间、结算及202/200错配",
+      "status": "passed"
+    },
+    {
+      "name": "独立查询拒绝202及缺少outcome，匿名/错身份/坏编号不联网",
+      "status": "passed"
+    },
+    {
+      "name": "失败确认记录在后来关闭后仍可解析，不误报结算",
+      "status": "passed"
+    },
+    {
+      "name": "重新打开从详情发现待处理窗口，过去的窗口时间不自动完成",
+      "status": "passed"
+    },
+    {
+      "name": "202受理后自动只查结果，连点不重复提交，不展示结算",
+      "status": "passed"
+    },
+    {
+      "name": "手动查询PENDING到COMPLETED，只GET且显示服务端模拟金额",
+      "status": "passed"
+    },
+    {
+      "name": "查询仍PENDING、空值、断网或金额不符均不开放重发",
+      "status": "passed"
+    },
+    {
+      "name": "处理窗口后关闭只读，不显示模拟结算；不重发确认",
+      "status": "passed"
+    },
+    {
+      "name": "过期结果允许重新扫码，审核仍暂停则保持只读，审核结束可恢复",
+      "status": "passed"
+    },
+    {
+      "name": "终态详情直接终止流程，不再依赖确认查询；旧版无提示不查新端点",
+      "status": "passed"
+    },
+    {
+      "name": "查询401清当前会话，旧账号迟到结果不污染新账号",
+      "status": "passed"
+    },
+    {
+      "name": "隐藏后回来重新GET，确认在途时换号丢弃回执与扫码内容",
+      "status": "passed"
+    },
+    {
+      "name": "详情处理中文案明确查询进度，非发布者不能扫码或查询确认",
+      "status": "passed"
+    },
+    {
+      "name": "管理员直接关闭原因时间来自详情，ADMIN_CLOSED不触发旧审核查询",
+      "status": "passed"
+    },
+    {
+      "name": "畸形直接关闭记录保留关闭只读，不退回旧审核或显示伪造原因",
+      "status": "passed"
+    },
+    {
+      "name": "访客不接收关闭原因、管理员编号或确认摘要，ADMIN_CLOSED为已知非暂停状态",
+      "status": "passed"
+    },
+    {
+      "name": "接单409/TASK_CLOSED清原待确认记录并给出关闭原因，不自动再申请",
+      "status": "passed"
+    }
+  ],
+  "controlled": true,
+  "newBackendRuntimeTested": false,
+  "realDualAccountTested": false
+}

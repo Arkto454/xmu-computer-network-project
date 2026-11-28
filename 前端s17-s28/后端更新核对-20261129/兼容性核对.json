@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-29",
+  "controlled": true,
+  "realRequests": 0,
+  "businessSourceChanged": false,
+  "compatibilityVerified": false,
+  "results": [
+    {
+      "case": "old frontend receives new 202/OK/PENDING confirmation",
+      "observed": "protocol error and unknown outcome; no automatic POST retry",
+      "requiresAdaptation": true
+    },
+    {
+      "case": "old frontend receives direct closure detail without approved cancellation",
+      "observed": "terminal remains read-only, closure reason/time not mapped",
+      "requiresAdaptation": true
+    }
+  ],
+  "historicalCasesNotRerun": 231
+}

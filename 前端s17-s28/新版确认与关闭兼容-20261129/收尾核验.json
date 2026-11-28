@@ -1,0 +1,26 @@
+{
+  "mainMatchesCheckedCopy": true,
+  "compatibilityCases": 19,
+  "noticeCases": 12,
+  "historicalCases": 231,
+  "compiler": {
+    "js": 48,
+    "json": 18,
+    "templates": [
+      {
+        "compiler": "wcc.exe",
+        "files": 15,
+        "result": "passed"
+      },
+      {
+        "compiler": "wcsc.exe",
+        "files": 16,
+        "result": "passed"
+      }
+    ]
+  },
+  "workbookPreservationPassed": true,
+  "realBackend010Tested": false,
+  "realSocketTested": false,
+  "githubUploaded": false
+}

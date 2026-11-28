@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-29",
+  "cases": [
+    {
+      "name": "WS地址为空、跨主机、带查询串或Mock环境均不连接",
+      "status": "passed"
+    },
+    {
+      "name": "未登录不连接，登录后单一连接，凭据仅在Header且等待READY",
+      "status": "passed"
+    },
+    {
+      "name": "已知事件只触发查询并合并去重，CLAIM_RESOLVED不重发接单",
+      "status": "passed"
+    },
+    {
+      "name": "畸形/过大消息、未知事件、错任务、坏编号时间均忽略",
+      "status": "passed"
+    },
+    {
+      "name": "30秒PING/PONG保活，漏PONG关闭并退避重连",
+      "status": "passed"
+    },
+    {
+      "name": "READY超时、普通关闭和发送错误均重连，不退出账号",
+      "status": "passed"
+    },
+    {
+      "name": "连续失败最多六次退避重连，前台恢复可重新尝试",
+      "status": "passed"
+    },
+    {
+      "name": "4401仅使当前会话失效，不重连，不使用旧连接退出新账号",
+      "status": "passed"
+    },
+    {
+      "name": "换号/退出关闭旧连接、取消旧查询，迟到消息不刷新新账号",
+      "status": "passed"
+    },
+    {
+      "name": "后台和断网关闭连接，回前台/恢复联网重新连接并查询补漏",
+      "status": "passed"
+    },
+    {
+      "name": "离页取消排队；列表页接受跨任务通知；卸载移除监听",
+      "status": "passed"
+    },
+    {
+      "name": "查询在途合并后续事件，最多一个并发查询，结束后补查一次",
+      "status": "passed"
+    }
+  ],
+  "controlled": true,
+  "realSocketTested": false
+}

@@ -16,5 +16,5 @@
   </view>
 </view>
 <view wx:if="{{notice || resultUnknown}}" class="section"><text role="status">{{notice || '确认结果仍待查询，请勿重复提交。'}}</text></view>
-<view class="actions"><button disabled="{{busy}}" loading="{{busy}}" bindtap="reload">查询任务最新状态</button><button bindtap="back">返回上一页</button></view>
+<view class="actions"><button disabled="{{busy}}" loading="{{busy}}" bindtap="reload">{{confirmationPending || resultUnknown ? '查询确认结果' : '查询任务最新状态'}}</button><button bindtap="back">返回上一页</button></view>
 </view>

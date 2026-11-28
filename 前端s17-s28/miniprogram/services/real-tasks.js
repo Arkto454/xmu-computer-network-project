@@ -4,7 +4,7 @@ const { decodeResponse } = require('./real-auth')
 const { realTaskTypeOptions } = require('../config/task-types')
 const { normalizeMoney, exceedsMoney } = require('../utils/money')
 const { createDeliveryService } = require('./delivery')
-const { createDeliveryConfirmationService } = require('./delivery-confirmation')
+const { createDeliveryConfirmationService, progress } = require('./delivery-confirmation')
 const { createSettlementService } = require('./settlement')
 const STATUS = Object.freeze({ WAITING: '待接单', ACCEPTED: '已接单', PICKED_UP: '已取件', PENDING_CONFIRMATION: '待确认', COMPLETED: '已完成', CANCELLED: '已取消', EXPIRED: '已过期', CLOSED: '已关闭' })
 const STATUS_CODE = Object.freeze(Object.keys(STATUS).reduce((result, key) => { result[STATUS[key]] = key; return result }, {}))
@@ -59,7 +59,8 @@ function taskError(error) {
     TASK_TAKEN: '任务已被其他同学接走。',
     TASK_CANCELLED: '发布者已取消任务。',
     OWN_TASK: '不能接自己发布的任务。',
-    NOT_ELIGIBLE: '当前账号暂不能接这条任务。'
+    NOT_ELIGIBLE: '当前账号暂不能接这条任务。',
+    TASK_CLOSED: '任务已被管理员关闭，不能继续接单。'
   }
   if (error && Object.prototype.hasOwnProperty.call(messages, error.businessCode)) return new ServiceError(error.kind, messages[error.businessCode], { httpStatus: error.httpStatus, businessCode: error.businessCode, outcome: error.outcome })
   return error instanceof ServiceError ? error : protocol()
@@ -124,7 +125,7 @@ function createRealTaskService(options) {
         let deliveryPaused = false
         if (v.cancellation != null) {
           if (typeof v.cancellation.deliveryPaused !== 'boolean' || typeof v.cancellation.status !== 'string') throw protocol()
-          const cancellationStates = ['AWAITING_PEER','AWAITING_REVIEW','WITHDRAWN','DECLINED','CANCELLED','APPROVED','REJECTED','TASK_FINISHED']
+          const cancellationStates = ['AWAITING_PEER','AWAITING_REVIEW','WITHDRAWN','DECLINED','CANCELLED','APPROVED','REJECTED','TASK_FINISHED','ADMIN_CLOSED']
           deliveryPaused = v.cancellation.deliveryPaused || v.cancellation.status === 'AWAITING_REVIEW' || !cancellationStates.includes(v.cancellation.status)
         }
         const allowedActions = task.status === STATUS.WAITING ? (role === 'owner' ? ['cancel'] : role === 'guest' ? ['accept'] : []) :
@@ -133,11 +134,20 @@ function createRealTaskService(options) {
         Object.assign(task, { description: text(v.description, 1000, true), relation: role, allowedActions,
           ownerLabel: v.ownedByMe ? '我' : '其他同学', runnerLabel: role === 'runner' ? '我' : '暂未提供接单信息',
           deliveryPaused, phaseRecords: [], privateInfo: null, overdue: task.status === STATUS.EXPIRED })
-        // 详情只提供审核摘要。关闭原因另由参与方读取审核记录，不从公开字段推断。
+        if (role !== 'guest' && v.confirmation != null) task.confirmation = progress(v.confirmation, false)
+        // 新版参与方详情直接给关闭记录；旧版经审核关闭时才查询审核记录。
         if (v.status === 'CLOSED' && role !== 'guest') {
           task.closureId = v.cancellation && v.cancellation.status === 'APPROVED' && Number.isSafeInteger(v.cancellation.cancellationId) && v.cancellation.cancellationId > 0 ? String(v.cancellation.cancellationId) : ''
           task.closureMessage = task.closureId ? '正在读取关闭审核记录。' : '暂无可用的关闭审核记录，请刷新详情或联系管理员。'
           task.settlementStatus = '任务已关闭，不计入模拟收益。'
+          if (v.closure != null) {
+            task.closureId = ''
+            try {
+              const c = v.closure
+              if (!c || typeof c.reason !== 'string' || !c.reason.trim() || c.reason.length > 500) throw protocol()
+              task.closedAtText = timeText(c.closedAt); task.closeReason = c.reason; task.closureMessage = ''
+            } catch (_) { task.closureMessage = '关闭原因和时间格式暂时无法识别，请刷新详情或联系管理员。' }
+          }
         }
         if (v.pickedUpAt != null) task.phaseRecords.push({ label: '已取件', timeText: timeText(v.pickedUpAt) })
         if (v.completedAt != null) task.phaseRecords.push({ label: '已完成', timeText: timeText(v.completedAt) })
@@ -250,7 +260,7 @@ function createRealTaskService(options) {
     },
     markPickedUp: delivery.pickup, markDelivered: delivery.request, getDeliveryCode: delivery.read,
     refreshDeliveryCode: delivery.refresh, revokeDeliveryCode: delivery.revoke,
-    verifyDeliveryCode: confirmation.verify, confirmCompletion: confirmation.confirm
+    verifyDeliveryCode: confirmation.verify, confirmCompletion: confirmation.confirm, getConfirmation: confirmation.query
   }
 }
 module.exports = { createRealTaskService, validId }
