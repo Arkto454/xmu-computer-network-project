@@ -1,6 +1,4 @@
-<import src="../../templates/mode.wxml" />
 <view class="page {{task ? 'page--detail-footer' : ''}}">
-  <template is="mode" data="{{modeLabel: modeLabel}}" />
   <view wx:if="{{isMock}}" class="demo-panel">
     <button class="demo-toggle" bindtap="togglePreview">{{showPreview ? '收起演示检查' : '演示检查：切换账号与任务'}}</button>
     <view wx:if="{{showPreview}}" class="demo-controls">
@@ -26,7 +24,7 @@
     <view class="section"><text class="section-title">状态记录</text><view wx:for="{{task.phaseRecords}}" wx:key="key" class="timeline-item"><text class="detail-line">{{item.label}}</text><text class="small muted">{{item.timeText}}</text></view><text wx:if="{{!task.phaseRecords.length}}" class="small muted">暂无可展示的状态记录。</text></view>
     <view wx:if="{{task.closeReason}}" class="section"><text class="section-title">结束原因</text><text>{{task.closeReason}}</text></view>
     <view wx:if="{{task.closedAtText || task.closureMessage}}" class="section"><text class="section-title">关闭审核记录</text><text wx:if="{{task.closedAtText}}" class="detail-line">关闭时间：{{task.closedAtText}}</text><text wx:if="{{task.closureMessage}}" class="small muted" role="status">{{task.closureMessage}}</text></view>
-    <view wx:if="{{task.settlementStatus}}" class="section"><text class="section-title">模拟结算</text><text>{{task.settlementStatus}}</text></view>
+    <view wx:if="{{task.settlementStatus}}" class="section"><text class="section-title">报酬状态</text><text>{{task.settlementStatus}}</text></view>
     <text class="hint">{{policy.message}}</text>
   </block>
   <view wx:if="{{!isMock && claimRecoveryError}}" class="section"><text role="alert">{{claimRecoveryError}}</text><button loading="{{isLoading}}" disabled="{{isLoading || actionBusy}}" bindtap="reloadDetail">刷新详情并重试读取</button></view>

@@ -1,35 +1,63 @@
-<import src="../../templates/mode.wxml" />
 <view class="page profile-page">
-  <template is="mode" data="{{modeLabel: modeLabel}}" />
-  <view class="identity">
-    <text class="title">{{session.authenticated ? (displayName || accountLabel || '校园同学') : '你好，校园同学'}}</text>
-    <text class="muted">{{session.authenticated ? (isMock ? accountLabel + ' · 仅本地模拟身份' : '已使用微信身份登录') : (isMock ? '尚未登录，可先浏览任务。' : '尚未登录，请先使用微信登录。')}}</text>
-    <text wx:if="{{profileLoading}}" class="hint">正在读取昵称…</text>
-    <view wx:if="{{profileError}}" class="identity-error">
-      <text class="hint">{{isMock ? '昵称读取失败，当前模拟登录仍然有效。' : '资料读取失败，尚未确认当前账号可用，请重试。'}}</text>
-      <button class="retry-name" bindtap="reloadIdentity" disabled="{{profileLoading}}">重试读取昵称</button>
+  <view class="profile-hero" bindtap="openProfile">
+    <view class="hero-orbit hero-orbit--outer"></view>
+    <view class="hero-orbit hero-orbit--inner"></view>
+    <view class="hero-topline"><text>校园互助</text><view class="hero-mark"><image class="hero-mark-icon" src="../../assets/icons/mutual.svg" mode="aspectFit" /></view></view>
+    <view class="identity">
+      <button wx:if="{{session.authenticated}}" class="avatar-wrap" style="width:116rpx;min-width:116rpx;max-width:116rpx;height:116rpx;min-height:116rpx;padding:0;" open-type="chooseAvatar" bind:chooseavatar="chooseAvatar" catchtap="stopHeroTap" disabled="{{avatarSaving}}" aria-label="更换头像">
+        <image wx:if="{{avatarUrl}}" class="avatar-image" src="{{avatarUrl}}" mode="aspectFill" />
+        <image wx:else class="avatar-image avatar-placeholder-icon" src="../../assets/icons/profile.svg" mode="aspectFit" />
+        <view class="avatar-edit-badge"><image src="../../assets/icons/camera-plus.svg" mode="aspectFit" /></view>
+      </button>
+      <view wx:else class="avatar-wrap">
+        <image class="avatar-image avatar-placeholder-icon" src="../../assets/icons/profile.svg" mode="aspectFit" />
+      </view>
+      <view class="identity-copy">
+        <text class="welcome">{{session.authenticated ? '欢迎回来' : '欢迎来到校园互助'}}</text>
+        <text class="user-name">校园同学</text>
+        <view class="member-status"><view class="status-dot"></view><text>{{session.authenticated ? (profileLoading ? '正在读取账号资料' : profileVerified ? '微信账号已连接' : profileError ? '资料读取失败' : '已登录') : '浏览校园任务'}}</text></view>
+      </view>
     </view>
-    <button wx:if="{{!session.authenticated}}" class="primary login-action" bindtap="go" data-page="login">去登录</button>
+    <view class="hero-bottom"><text>{{session.authenticated ? '让每一次互助，都更简单。' : '发布需求，也接下身边的小忙。'}}</text></view>
   </view>
-  <view class="account-state">
-    <text class="state-label">账号状态</text>
-    <text class="state-value">{{isMock ? (session.authenticated ? '模拟身份已登录' : '未登录') : (!session.authenticated ? '未登录或登录已失效' : profileVerified ? '资料查询通过' : '等待确认')}}</text>
-    <text class="hint">{{isMock ? (session.authenticated ? '仅本次运行有效，重新编译后需重新登录。' : '浏览大厅无需登录，发布时再登录即可。') : '登录仅保留在本次运行中；过期或服务重启后需要重新登录。'}}</text>
+
+  <view wx:if="{{profileError}}" class="profile-alert">
+    <text>{{isMock ? '昵称暂时无法读取。' : '账号资料暂时无法读取。'}}</text>
+    <button class="text-action" bindtap="reloadIdentity" disabled="{{profileLoading}}">重试</button>
   </view>
-  <view class="profile-menu">
-    <button class="profile-link" bindtap="go" data-page="profileEdit">
-      <view class="link-copy"><text class="link-title">个人资料</text><text class="link-description">{{isMock ? '昵称与常用联系方式，可选填写' : '资料修改待开放'}}</text></view><text class="link-chevron">›</text>
+
+  <view wx:if="{{!session.authenticated}}" class="join-card">
+    <view class="join-copy"><text class="join-title">登录后开始互助</text><text class="join-subtitle">管理任务进度和个人资料</text></view>
+    <button class="join-button" bindtap="go" data-page="login">登录</button>
+  </view>
+
+  <view class="section-heading"><text>我的服务</text><text class="heading-note">任务与记录</text></view>
+  <view class="service-grid">
+    <button class="service-card service-card--tasks" bindtap="go" data-page="myTasks">
+      <view class="service-icon"><image class="service-icon-image" src="../../assets/icons/tasks.svg" mode="aspectFit" /></view>
+      <text class="service-title">我的任务</text>
+      <text class="service-caption">发布与承接</text>
+      <text class="service-arrow">›</text>
     </button>
-    <button class="profile-link" bindtap="go" data-page="myTasks">
-      <view class="link-copy"><text class="link-title">我的任务</text><text class="link-description">查看我发布的与我承接的任务</text></view><text class="link-chevron">›</text>
-    </button>
-    <button class="profile-link" bindtap="go" data-page="earnings">
-      <view class="link-copy"><text class="link-title">模拟收益</text><text class="link-description">查看已结算汇总和任务明细，无真实支付</text></view><text class="link-chevron">›</text>
+    <button class="service-card service-card--earnings" bindtap="go" data-page="earnings">
+      <view class="service-icon"><image class="service-icon-image" src="../../assets/icons/earnings.svg" mode="aspectFit" /></view>
+      <text class="service-title">报酬记录</text>
+      <text class="service-caption">已完成任务</text>
+      <text class="service-arrow">›</text>
     </button>
   </view>
-  <view class="contact-note">
-    <text class="section-title">本次任务的联系方式</text>
-    <text>发布或接单时填写并确认，无需先完善个人资料。修改资料不会改变已有任务信息。</text>
+
+  <view class="section-heading account-heading"><text>账号与资料</text></view>
+  <view class="account-card">
+    <view class="account-row account-row--static">
+      <view class="account-row-layout">
+        <view class="row-icon row-icon--shield"><image class="row-icon-image" src="../../assets/icons/shield.svg" mode="aspectFit" /></view>
+        <view class="row-copy"><text class="row-title">信息保护</text><text class="row-subtitle">联系信息仅用于具体任务</text></view>
+        <text class="row-note">按权限展示</text>
+      </view>
+    </view>
   </view>
-  <view class="actions" wx:if="{{session.authenticated}}"><button bindtap="logout">{{isMock ? '退出模拟登录' : '退出当前登录'}}</button></view>
+
+  <view class="profile-footnote">发布任务或承接任务时，可填写本次交接所需的联系方式。</view>
+  <button wx:if="{{session.authenticated}}" class="logout-button" bindtap="logout">退出登录</button>
 </view>

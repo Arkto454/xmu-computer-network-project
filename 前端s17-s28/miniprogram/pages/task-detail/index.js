@@ -1,6 +1,7 @@
 const { createScaffold } = require('../../utils/scaffold')
 const services = require('../../services/index')
 const { session } = require('../../utils/session')
+const acceptedTaskState = require('../../utils/accepted-task-state')
 const { isTaskId } = require('../../utils/navigation')
 const navigation = require('../../utils/navigation')
 const { presentTask } = require('../../utils/task-state')
@@ -123,6 +124,7 @@ Page(createScaffold({
         if(!this.actionCurrent(captured,taskId))return
         if(result.outcome==='PENDING')this.setData({actionMessage:'申请已受理，接单结果待确认。约 1 秒后可手动确认原请求，请勿重新申请。'})
         else{
+          acceptedTaskState.markAccepted(captured.userId)
           this.setData({showClaimForm:false,claimPhone:'',claimWechat:'',claimError:'',actionMessage:'服务端已确认接单成功，正在更新任务详情。'})
           await this.reloadDetail()
           if(this.actionCurrent(captured,taskId))this.setData({actionMessage:this.data.pageState?'接单已成功，详情更新失败，请刷新详情。':'接单结果已确认。下方任务状态为最新查询结果。'})

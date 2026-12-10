@@ -1,20 +1,46 @@
-<import src="../../templates/mode.wxml" />
-<view class="page"><template is="mode" data="{{modeLabel: modeLabel}}" />
-<text class="title">个人资料</text><view class="note">资料选填，无需完善即可发布或接单。每次任务的交接方式仍需单独填写确认。</view>
-<view wx:if="{{!isMock}}" class="section"><text>真实资料接口待接入。</text></view>
-<view wx:elif="{{!session.authenticated}}" class="section"><text class="section-title">尚未登录</text><text>登录后可编辑自己的模拟资料。</text><view class="actions"><button class="primary" bindtap="goLogin">去登录</button></view></view>
-<view wx:elif="{{loading}}" class="section"><text>正在读取资料…</text></view>
-<view wx:elif="{{loadError}}" class="section"><text>资料读取失败。</text><button class="space" bindtap="loadProfile">重试读取</button></view>
-<view wx:elif="{{loaded}}" class="section">
-  <text class="section-title">{{session.userId === 'mock-a' ? '模拟同学 A' : session.userId === 'mock-b' ? '模拟同学 B' : '模拟同学 C'}}的可选资料</text>
-  <view class="field" id="field-nickname"><label class="field-label" for="nickname">昵称（选填）</label><input id="nickname" class="input" maxlength="-1" value="{{form.nickname}}" disabled="{{saving}}" data-field="nickname" bindinput="onInput" placeholder="输入你希望显示的昵称"/><text wx:if="{{errors.nickname}}" class="error">{{errors.nickname}}</text></view>
-  <view class="field" id="field-phone"><label class="field-label" for="phone">常用手机号（选填）</label><input id="phone" class="input" maxlength="-1" value="{{form.phone}}" disabled="{{saving}}" data-field="phone" bindinput="onInput" placeholder="演示请使用000-TEST-A"/><text wx:if="{{errors.phone}}" class="error">{{errors.phone}}</text></view>
-  <view class="field" id="field-wechatId"><label class="field-label" for="wechatId">微信号（选填）</label><input id="wechatId" class="input" maxlength="-1" value="{{form.wechatId}}" disabled="{{saving}}" data-field="wechatId" bindinput="onInput" placeholder="可留空"/><text wx:if="{{errors.wechatId}}" class="error">{{errors.wechatId}}</text></view>
-  <text class="hint space">未进行手机号归属认证。此处修改不会回写已有任务，也不会自动填入发布或接单表单。</text>
-  <view class="actions"><button class="primary" disabled="{{saving || !dirty}}" loading="{{saving}}" bindtap="save">{{saving ? '正在保存' : '保存模拟资料'}}</button></view>
-</view>
-<text wx:if="{{message}}" class="feedback" role="alert">{{message}}</text><text wx:if="{{guardNotice}}" class="hint">{{guardNotice}}</text>
-<text class="hint space">未保存的输入仅保留在当前页面；离开后不恢复。系统提醒不覆盖滑动返回和强制退出。</text>
-<view class="actions"><button disabled="{{saving}}" bindtap="back">{{dirty ? '放弃填写并返回' : '返回上一页'}}</button></view>
-<view wx:if="{{isMock && session.authenticated}}" class="section demo"><text class="field-label">演示检查（仅本地）</text><picker range="{{scenarios}}" range-key="label" value="{{scenarioIndex}}" disabled="{{saving || loading}}" bindchange="chooseScenario"><view class="picker-value">{{scenarios[scenarioIndex].label}}　⌄</view></picker><button class="space" disabled="{{saving || loading || dirty || !loaded}}" bindtap="fillExample">填入虚构样例</button><text class="hint">保存的模拟资料在重新编译后会清空，不会写入设备存储。</text></view>
+<view class="page profile-detail-page">
+  <view class="profile-detail-head">
+    <text class="eyebrow">账号中心</text>
+    <text class="page-title">个人资料</text>
+    <text class="page-description">管理你的校园互助账号信息</text>
+  </view>
+
+  <view wx:if="{{!session.authenticated}}" class="detail-card login-card">
+    <view class="lock-mark"><image class="lock-mark-icon" src="../../assets/icons/profile.svg" mode="aspectFit" /></view>
+    <text class="empty-title">登录后查看个人资料</text>
+    <text class="empty-description">登录后可设置头像并查看账号信息。</text>
+    <button class="primary login-button" bindtap="goLogin">微信登录</button>
+  </view>
+
+  <view wx:elif="{{loading}}" class="detail-card loading-card"><text>正在读取账号资料…</text></view>
+  <view wx:elif="{{loadError}}" class="detail-card error-card">
+    <text class="empty-title">资料暂时无法读取</text>
+    <text class="empty-description">请检查网络连接后重试。</text>
+    <button class="primary login-button" bindtap="retry">重试</button>
+  </view>
+
+  <block wx:elif="{{session.authenticated}}">
+    <view class="detail-card avatar-card">
+      <button class="avatar-picker" style="width:150rpx;min-width:150rpx;max-width:150rpx;height:150rpx;min-height:150rpx;padding:0;" open-type="chooseAvatar" bind:chooseavatar="chooseAvatar" disabled="{{avatarSaving}}">
+        <image wx:if="{{avatarUrl}}" class="profile-avatar" src="{{avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="profile-avatar profile-avatar-fallback"><image class="profile-avatar-placeholder" src="../../assets/icons/profile.svg" mode="aspectFit" /></view>
+        <view class="avatar-camera"><image class="avatar-camera-icon" src="../../assets/icons/camera-plus.svg" mode="aspectFit" /></view>
+      </button>
+      <text class="avatar-name">{{profile.nickname || '校园同学'}}</text>
+      <text class="avatar-caption">{{avatarSaving ? '正在更新头像…' : '点击头像更换'}}</text>
+    </view>
+
+    <view class="detail-card info-card">
+      <text class="card-heading">账号信息</text>
+      <view class="info-row"><text class="info-label">微信昵称</text><text class="info-value">{{profile.nickname || '未设置'}}</text></view>
+      <view wx:if="{{!isMock}}" class="info-row"><text class="info-label">校园账号</text><text class="info-value">{{profile.id}}</text></view>
+      <view wx:if="{{profile.contact}}" class="info-row"><text class="info-label">联系电话</text><text class="info-value">{{profile.contact}}</text></view>
+      <view class="info-row info-row--last"><text class="info-label">登录方式</text><text class="info-value">{{isMock ? '演示账号' : '微信登录'}}</text></view>
+    </view>
+
+    <view class="privacy-note"><view class="privacy-mark">✓</view><text>头像仅保存在这台设备，不会上传到服务器。任务联系方式请在发布或承接时按需填写。</text></view>
+    <text wx:if="{{message}}" class="feedback" role="status">{{message}}</text>
+  </block>
+
+  <button class="back-button" bindtap="back" disabled="{{avatarSaving}}">返回</button>
 </view>

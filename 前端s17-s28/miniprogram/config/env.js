@@ -1,6 +1,7 @@
-// real开放登录/me及S16-A发布/大厅/详情；其他操作待接入。切换后需重新编译。
+// 本机0.10联调；手机与电脑须在同一局域网，改地址后重新编译。
 const MODE = 'real'
-const ENDPOINTS = Object.freeze({ httpBaseUrl: 'http://127.0.0.1:18080', wsBaseUrl: '' })
+const ENDPOINTS = Object.freeze({ httpBaseUrl: 'http://192.168.10.6:18081', wsBaseUrl: 'ws://192.168.10.6:18081' })
+
 function getEnvironment() {
   if (MODE !== 'mock' && MODE !== 'real') throw new Error('未知数据模式')
   return {
@@ -9,4 +10,5 @@ function getEnvironment() {
     httpBaseUrl: ENDPOINTS.httpBaseUrl, wsBaseUrl: ENDPOINTS.wsBaseUrl
   }
 }
+
 module.exports = { getEnvironment }

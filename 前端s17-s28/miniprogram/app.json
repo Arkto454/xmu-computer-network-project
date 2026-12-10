@@ -18,11 +18,29 @@
     "backgroundColor": "#f4f5ef"
   },
   "tabBar": {
-    "color": "#576c63", "selectedColor": "#17634f", "backgroundColor": "#ffffff", "borderStyle": "white",
+    "color": "#576c63",
+    "selectedColor": "#17634f",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
     "list": [
-      { "pagePath": "pages/index/index", "text": "任务大厅" },
-      { "pagePath": "pages/my-tasks/index", "text": "我的任务" },
-      { "pagePath": "pages/profile/index", "text": "我的" }
+      {
+        "pagePath": "pages/index/index",
+        "text": "任务大厅",
+        "iconPath": "assets/tabbar/hall.png",
+        "selectedIconPath": "assets/tabbar/hall-selected.png"
+      },
+      {
+        "pagePath": "pages/my-tasks/index",
+        "text": "我的任务",
+        "iconPath": "assets/tabbar/tasks.png",
+        "selectedIconPath": "assets/tabbar/tasks-selected.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "assets/tabbar/profile.png",
+        "selectedIconPath": "assets/tabbar/profile-selected.png"
+      }
     ]
   },
   "style": "v2",

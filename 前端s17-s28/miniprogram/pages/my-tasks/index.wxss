@@ -1,3 +1,11 @@
+.mutual-strip { display: flex; box-sizing: border-box; align-items: center; gap: 18rpx; width: 100%; height: 88rpx; margin: 0 0 26rpx; padding: 0 20rpx; overflow: hidden; border: 1rpx solid #dce8d7; border-radius: 16rpx; background: #e7f0e2; }
+.mutual-mark { display: flex; flex: 0 0 54rpx; align-items: center; justify-content: center; width: 54rpx; height: 54rpx; border-radius: 50%; background: #d2e5bb; }
+.mutual-mark image { display: block; width: 42rpx; height: 42rpx; }
+.mutual-copy { flex: 1; min-width: 0; overflow: hidden; color: #234b3b; font-size: 29rpx; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.mutual-pair { display: flex; flex: 0 0 auto; align-items: center; gap: 6rpx; color: #456747; font-size: 23rpx; }
+.mutual-pair text { display: flex; align-items: center; justify-content: center; width: 40rpx; height: 40rpx; border-radius: 50%; background: #d2e5bb; }
+.mutual-pair text:last-child { background: #ecd894; }
+.mutual-pair image { display: block; width: 44rpx; height: 36rpx; }
 .relationship-tabs { display: flex; margin-top: 32rpx; border: 1rpx solid #b9c6bc; border-radius: 10rpx; overflow: hidden; }
 .relation { flex: 1; min-width: 0; border-radius: 0; font-size: 30rpx; color: #40574e; background: #fff; }
 .relation::after { border: 0; }

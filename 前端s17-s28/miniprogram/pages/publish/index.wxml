@@ -1,7 +1,6 @@
-<import src="../../templates/mode.wxml" />
-<view class="page page--publish"><template is="mode" data="{{modeLabel: modeLabel}}" />
+<view class="page page--publish">
 <text class="title">发布一个任务</text>
-<view class="note">{{isMock ? '奖励与任务均为模拟，请使用虚构交接信息。输入仅在当前页保留。' : '填写本次任务信息。发布后将写入项目后端，请确认内容再提交。'}}</view>
+<view class="note">{{isMock ? '奖励与任务均为模拟，请使用虚构交接信息。输入仅在当前页保留。' : '填写本次任务信息。发布后其他同学可在任务大厅看到，请确认内容后提交。'}}</view>
 <view wx:if="{{isMock && !createdTaskId}}" class="preview-panel">
   <button class="preview-toggle" bindtap="togglePreview">{{showPreview ? '收起演示检查' : '演示检查：账号与虚构样例'}}</button>
   <view wx:if="{{showPreview}}" class="preview-content">

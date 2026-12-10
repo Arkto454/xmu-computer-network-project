@@ -7,11 +7,11 @@ const { session } = require('../../utils/session')
 const EMPTY = { task: null, pageState: 'loading', message: '', notice: '', busy: false, canScan: false,
   review: null, canConfirm: false, remainingText: '', completed: false, settlementText: '', resultUnknown: false, confirmationPending: false }
 Page(createScaffold({
-  recover() { if (!this._scan && !this._operation) return this.reload('网络已恢复，请重新核对当前任务；确认操作不会自动重发。') },
-  notice() { if (!this._scan && !this._operation) return this.reload('任务进度有更新，正在查询最新状态；确认操作不会自动重发。') },
+  recover() { return this.refreshForNotice('网络已恢复，请重新核对当前任务；确认操作不会自动重发。') },
+  notice() { return this.refreshForNotice('任务进度有更新，正在查询最新状态；确认操作不会自动重发。') },
   data: { taskId: '', ...EMPTY },
   clearAccountData() {
-    this._seq = (this._seq || 0) + 1; this._scan = null; this._operation = null; this._receipt = null; this._uncertain = false; this._windowKnown = false
+    this._seq = (this._seq || 0) + 1; this._scan = null; this._operation = null; this._verifyToken = null; this._pendingNotice = ''; this._receipt = null; this._uncertain = false; this._windowKnown = false
     this.clearReview(); this.setData({ ...EMPTY })
   },
   load(query) {
@@ -32,7 +32,7 @@ Page(createScaffold({
       return this.reload()
     },
     onHide() {
-      this._visible = false; this._seq++; this._operation = null; this._receipt = null
+      this._visible = false; this._seq++; this._operation = null; this._verifyToken = null; this._pendingNotice = ''; this._receipt = null
       this.clearReview(); this.setData({ ...EMPTY, busy: !!this._scan, resultUnknown: !!this._uncertain })
       // 原生扫码可能临时遮住页面；返回后重新检查任务，不沿用旧核对结果。
       if (this._scan) this._scan.result = null
@@ -43,6 +43,18 @@ Page(createScaffold({
       if (!this._dead) this.setData({ review: null, canConfirm: false, remainingText: '' })
     },
     current(captured, seq) { return !this._dead && this._visible && seq === this._seq && session.isCurrent(captured) },
+    refreshForNotice(message) {
+      if (this._dead || !this._visible || this._scan || this._operation) return
+      if (this._verifyToken) { this._pendingNotice = message; return }
+      if (!this._payload || !this._verified) return this.reload(message)
+      // 保留核对画面，但重新核验期间禁止确认；失败或状态变化会清除结果。
+      if (this._timer) clearTimeout(this._timer)
+      this._timer = null
+      this.setData({ canConfirm: false, busy: true, notice: message })
+      const token = { captured: session.snapshot(), result: { kind: 'success', value: this._payload } }
+      this._scan = token
+      return this.consumeScan(token)
+    },
     taskView(detail) { return { id: detail.id, title: detail.title, rewardText: detail.rewardText, status: detail.status,
       pickupLocation: detail.pickupLocation, deliveryLocation: detail.deliveryLocation } },
     eligible(detail) { return detail.id === this.data.taskId && detail.relation === 'owner' && detail.status === '待确认' && !detail.deliveryPaused && !(detail.confirmation && detail.confirmation.outcome === 'PENDING') },
@@ -118,6 +130,7 @@ Page(createScaffold({
       if (result.kind !== 'success') return this.reload(result.kind === 'cancel' ? '已取消扫码，未提交核对或确认。' : '未能完成扫码。请检查相机权限后重试，未提交确认。')
       if (!validScannedPayload(result.value, this.data.taskId)) return this.reload('这不是当前任务的交付码，请让接单者展示当前有效码。')
       const captured = token.captured, seq = ++this._seq, payload = result.value
+      const verifyToken = {}; this._verifyToken = verifyToken
       this.setData({ busy: true, canScan: false, notice: '', message: '正在核对交付码，尚未确认完成。' })
       try {
         const before = await services.tasks.getPublic(this.data.taskId)
@@ -137,7 +150,16 @@ Page(createScaffold({
         this.tick(captured, seq)
       } catch (error) {
         if (this.current(captured, seq)) await this.reload(error && error.message || '交付码核对失败，请重新查询任务。')
-      } finally { if (this.current(captured, seq)) this.setData({ busy: false }) }
+      } finally {
+        if (this._verifyToken === verifyToken) {
+          this._verifyToken = null
+          const pending = this._pendingNotice; this._pendingNotice = ''
+          if (this.current(captured, seq)) {
+            this.setData({ busy: false })
+            if (pending) this.refreshForNotice(pending)
+          }
+        }
+      }
     },
     tick(captured, seq) {
       if (!this.current(captured, seq) || !this._verified || !this._payload) return

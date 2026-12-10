@@ -5,6 +5,7 @@ const taskServices = require('../../services/index').tasks
 const { taskTypes } = require('../../config/task-types')
 
 const { session } = require('../../utils/session')
+const acceptedTaskState = require('../../utils/accepted-task-state')
 const PAGE_SIZE = 4
 const TYPE_OPTIONS = [{ value: '', label: '全部' }].concat(taskTypes.map(value => ({ value, label: value })))
 const SORT_OPTIONS = [
@@ -32,6 +33,7 @@ Page(createScaffold({
   recover() { return this.loadFirstPage({ preserveOnFailure: true, refreshing: true }) },
   data: {
     tasks: [], typeOptions: TYPE_OPTIONS, sortOptions: SORT_OPTIONS,
+    hasAcceptedTask: false,
     selectedType: '', sortOrder: 'newest', pageState: 'loading',
     hasMore: false, nextCursor: null, isLoadingMore: false,
     isRefreshing: false, refreshError: false, moreError: false,
@@ -42,7 +44,7 @@ Page(createScaffold({
     this._filterGeneration = (this._filterGeneration || 0) + 1
     this._requestSequence = (this._requestSequence || 0) + 1
     this._activeMoreRequestId = null
-    this.setData({ tasks: [], hasMore: false, nextCursor: null, isLoadingMore: false, isRefreshing: false, refreshError: false, moreError: false, pageState: 'auth' })
+    this.setData({ tasks: [], hasAcceptedTask: false, hasMore: false, nextCursor: null, isLoadingMore: false, isRefreshing: false, refreshError: false, moreError: false, pageState: 'auth' })
   },
   load(query) {
     this._dead = false; this._visible = true; this._shownOnce = false
@@ -50,9 +52,12 @@ Page(createScaffold({
     this._requestSequence = 0
     this._activeMoreRequestId = null
     this._pullDownRequestId = null
+    this.syncAcceptedTaskState()
     if (!this.data.isMock) {
       this.setData({ sortOptions: [SORT_OPTIONS[0]] })
       this._unsubscribe = session.subscribe(() => {
+        if (this._dead || !this._visible) return
+        this.syncAcceptedTaskState()
         if (this._reloadQueued) return
         this._reloadQueued = true
         Promise.resolve().then(() => { this._reloadQueued = false; if (!this._dead && this._visible) this.loadFirstPage({ clear: true }) })
@@ -73,7 +78,12 @@ Page(createScaffold({
   },
   reachBottom() { return this.loadMore() },
   methods: {
-    onShow() { this._visible = true; if (!this._shownOnce) { this._shownOnce = true; return } if (!this.data.isMock) return this.loadFirstPage({ clear: true }) },
+    onShow() { this._visible = true; this.syncAcceptedTaskState(); if (!this._shownOnce) { this._shownOnce = true; return } if (!this.data.isMock) return this.loadFirstPage({ clear: true }) },
+    syncAcceptedTaskState() {
+      const current = session.snapshot()
+      const hasAcceptedTask = !this.data.isMock && current.authenticated && acceptedTaskState.hasAccepted(current.userId)
+      if (this.data.hasAcceptedTask !== hasAcceptedTask) this.setData({ hasAcceptedTask })
+    },
     onHide() { this._visible = false; if (!this.data.isMock) { this._requestSequence++; this._activeMoreRequestId = null; this.setData({ isRefreshing: false, isLoadingMore: false }) } },
     openTask(event) {
       const taskId = event.detail && event.detail.taskId || event.currentTarget.dataset.taskId

@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "模拟收益",
+  "navigationBarTitleText": "报酬记录",
   "enablePullDownRefresh": true,
   "usingComponents": {"page-state":"/components/page-state/index"}
 }

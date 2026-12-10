@@ -1,6 +1,9 @@
-<import src="../../templates/mode.wxml" />
 <view class="page">
-  <template is="mode" data="{{modeLabel: modeLabel}}" />
+  <view class="mutual-strip">
+    <view class="mutual-mark"><image src="../../assets/icons/people.svg" mode="aspectFit" /></view>
+    <text class="mutual-copy">一来一往，任务有始有终</text>
+    <view class="mutual-pair"><text>{{relationship === 'accepted' ? '送' : '接'}}</text><image src="../../assets/icons/exchange.svg" mode="aspectFit" /><text>{{relationship === 'accepted' ? '接' : '送'}}</text></view>
+  </view>
   <text class="title">我的任务</text>
   <text class="muted small">查看自己的任务，继续约定好的交接。</text>
   <view wx:if="{{!isMock && pendingClaims.length}}" class="section">

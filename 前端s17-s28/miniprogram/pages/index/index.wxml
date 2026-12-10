@@ -1,8 +1,11 @@
-<import src="../../templates/mode.wxml" />
 <view class="page">
-  <template is="mode" data="{{modeLabel: modeLabel}}" />
+  <view class="mutual-strip">
+    <view class="mutual-mark"><image src="../../assets/icons/people.svg" mode="aspectFit" /></view>
+    <text class="mutual-copy">你有需要，我刚好顺路</text>
+    <view class="mutual-pair"><text>{{hasAcceptedTask ? '送' : '接'}}</text><image src="../../assets/icons/exchange.svg" mode="aspectFit" /><text>{{hasAcceptedTask ? '接' : '送'}}</text></view>
+  </view>
   <view class="intro">
-    <text class="title">今天，顺路帮个忙</text>
+    <text class="title">校园需求与互助帮帮</text>
     <text class="muted">看看取送地点，找到适合你的任务。</text>
   </view>
 

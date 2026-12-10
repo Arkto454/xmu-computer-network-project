@@ -1,5 +1,4 @@
-<import src="../../templates/mode.wxml" />
-<view class="page"><template is="mode" data="{{modeLabel: modeLabel}}" />
+<view class="page">
 <text class="title">登录，开始校园互助</text><text class="muted">登录后返回{{returnTargetLabel}}，由你继续操作。</text>
 <view class="section" wx:if="{{isMock}}">
   <text class="section-title">模拟账号登录</text><text class="hint">仅用于本地演示，不代表微信身份。无需头像授权，也无需先完善资料。</text>
