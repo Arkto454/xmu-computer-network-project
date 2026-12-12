@@ -52,7 +52,7 @@ function createDeliveryConfirmationService(options) {
   function operation(taskId, userId, payload, action) {
     try {
       const captured = store && store.snapshot()
-      if (!store || store.mode !== 'real' || !captured.authenticated) throw new ServiceError('auth', '请先使用微信登录。')
+      if (!store || store.mode !== 'real' || !captured.authenticated) throw new ServiceError('auth', '请先使用账号登录。')
       if (captured.userId !== userId || !validId(taskId) || action !== 'confirmation' && !validScannedPayload(payload, taskId)) throw new ServiceError('validation', '请扫描当前任务的交付码。')
     } catch (error) { return Promise.reject(error) }
     const write = action === 'confirm'

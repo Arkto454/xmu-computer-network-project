@@ -81,7 +81,7 @@ function createRealTaskService(options) {
   function identity() {
     if (!store || store.mode !== 'real') throw new ServiceError('configuration', '真实任务只能使用真实登录会话。')
     const captured = store.snapshot()
-    if (!captured.authenticated || !validId(captured.userId)) throw new ServiceError('auth', '请先使用微信登录。')
+    if (!captured.authenticated || !validId(captured.userId)) throw new ServiceError('auth', '请先使用账号登录。')
     return captured
   }
   return {

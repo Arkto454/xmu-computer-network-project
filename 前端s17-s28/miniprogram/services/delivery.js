@@ -25,7 +25,7 @@ function createDeliveryService(options) {
   function operation(taskId, userId, action, version) {
     try {
       const captured = store && store.snapshot()
-      if (!store || store.mode !== 'real' || !captured.authenticated) throw new ServiceError('auth', '请先使用微信登录。')
+      if (!store || store.mode !== 'real' || !captured.authenticated) throw new ServiceError('auth', '请先使用账号登录。')
       if (captured.userId !== userId || !validId(taskId)) throw new ServiceError('validation', '任务编号或当前身份无效。')
       if (['refresh', 'revoke'].includes(action) && (!Number.isSafeInteger(version) || version < 0)) throw new ServiceError('validation', '请先读取当前交付码版本。')
     } catch (error) { return Promise.reject(error) }

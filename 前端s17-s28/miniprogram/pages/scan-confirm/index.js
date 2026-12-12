@@ -64,7 +64,7 @@ Page(createScaffold({
       this.clearReview(); this.setData({ ...EMPTY, busy: true, resultUnknown: !!this._uncertain })
       if (this.data.isMock) { this.setData({ pageState: 'mock', busy: false, message: '演示模式不调用相机，也不核验或完成真实任务。' }); return }
       if (!isTaskId(this.data.taskId) || !/^[1-9]\d{0,15}$/.test(this.data.taskId)) { this.setData({ pageState: 'unavailable', busy: false, message: '缺少有效任务编号，请从任务详情重新打开。' }); return }
-      if (!captured.authenticated) { this.setData({ pageState: 'auth', busy: false, message: '请使用本任务发布者的微信登录。' }); return }
+      if (!captured.authenticated) { this.setData({ pageState: 'auth', busy: false, message: '请使用本任务发布者的账号登录。' }); return }
       try {
         const detail = await services.tasks.getPublic(this.data.taskId)
         if (!this.current(captured, seq)) return

@@ -38,7 +38,7 @@ Page(createScaffold({
       return auth.getProfile(captured).then(value => {
         if (!this.current(sequence, captured)) return
         const nicknameRaw = String(value.nickname || '').trim()
-        const nickname = !nicknameRaw || nicknameRaw === '微信用户' ? '校园同学' : nicknameRaw
+        const nickname = nicknameRaw || '校园同学'
         this.setData({ profile: { id: String(value.id || captured.userId), nickname, nicknameInitial: Array.from(nickname)[0] || '校', contact: String(value.contact || value.phone || '') },
           avatarUrl: profileAvatar.read(captured.userId), loading: false, loadError: false })
       }).catch(() => {

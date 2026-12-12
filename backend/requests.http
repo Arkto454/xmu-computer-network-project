@@ -26,6 +26,26 @@ Content-Type: application/json
 GET {{baseUrl}}/api/admin/me
 Authorization: Bearer {{accessToken}}
 
+### 学生自行注册，注册后再调用登录接口
+POST {{baseUrl}}/api/student/auth/register
+Content-Type: application/json
+
+{
+  "username": "student_a",
+  "nickname": "小李",
+  "password": "Course123!",
+  "confirmPassword": "Course123!"
+}
+
+### 学生账号密码登录，无需微信配置
+POST {{baseUrl}}/api/student/auth/login
+Content-Type: application/json
+
+{
+  "username": "student_a",
+  "password": "Course123!"
+}
+
 ### 学生微信登录：需要配置AppID/AppSecret；未配置时预期503
 POST {{baseUrl}}/api/student/auth/wechat
 Content-Type: application/json

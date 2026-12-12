@@ -9,7 +9,7 @@
     <view class="lock-mark"><image class="lock-mark-icon" src="../../assets/icons/profile.svg" mode="aspectFit" /></view>
     <text class="empty-title">登录后查看个人资料</text>
     <text class="empty-description">登录后可设置头像并查看账号信息。</text>
-    <button class="primary login-button" bindtap="goLogin">微信登录</button>
+    <button class="primary login-button" bindtap="goLogin">账号登录</button>
   </view>
 
   <view wx:elif="{{loading}}" class="detail-card loading-card"><text>正在读取账号资料…</text></view>
@@ -32,10 +32,10 @@
 
     <view class="detail-card info-card">
       <text class="card-heading">账号信息</text>
-      <view class="info-row"><text class="info-label">微信昵称</text><text class="info-value">{{profile.nickname || '未设置'}}</text></view>
-      <view wx:if="{{!isMock}}" class="info-row"><text class="info-label">校园账号</text><text class="info-value">{{profile.id}}</text></view>
+      <view class="info-row"><text class="info-label">昵称</text><text class="info-value">{{profile.nickname || '未设置'}}</text></view>
+      <view wx:if="{{!isMock}}" class="info-row"><text class="info-label">用户编号</text><text class="info-value">{{profile.id}}</text></view>
       <view wx:if="{{profile.contact}}" class="info-row"><text class="info-label">联系电话</text><text class="info-value">{{profile.contact}}</text></view>
-      <view class="info-row info-row--last"><text class="info-label">登录方式</text><text class="info-value">{{isMock ? '演示账号' : '微信登录'}}</text></view>
+      <view class="info-row info-row--last"><text class="info-label">登录方式</text><text class="info-value">{{isMock ? '演示账号' : '账号登录'}}</text></view>
     </view>
 
     <view class="privacy-note"><view class="privacy-mark">✓</view><text>头像仅保存在这台设备，不会上传到服务器。任务联系方式请在发布或承接时按需填写。</text></view>

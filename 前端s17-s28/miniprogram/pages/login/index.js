@@ -4,12 +4,12 @@ const { session } = require('../../utils/session')
 const { auth, accounts } = require('../../services/auth')
 const { routes } = require('../../utils/navigation')
 Page(createScaffold({
-  data: { returnTargetLabel: '', accounts, accountIndex: 0, busy: false, navigating: false, message: '', scenarioIndex: 0,
+  data: { formMode: 'login', username: '', nickname: '', password: '', confirmPassword: '', registrationUnknown: false, returnTargetLabel: '', accounts, accountIndex: 0, busy: false, navigating: false, message: '', scenarioIndex: 0,
     scenarios: [{ key: 'normal', label: '正常' }, { key: 'delayed', label: '延迟' }, { key: 'failure', label: '失败' }, { key: 'refused', label: '取消登录' }] },
   clearAccountData() {
     if (this._committing) return
     this.cancelAttempt()
-    this.setData({ message: '身份已变化，请确认当前账号后继续。' })
+    this.setData({ username: '', nickname: '', registrationUnknown: false, message: '身份已变化，请确认当前账号后继续。' })
   },
   load() {
     this._dead = false; this._visible = true; this._attempt = 0
@@ -24,7 +24,32 @@ Page(createScaffold({
       this._attempt = (this._attempt || 0) + 1
       if (this._ticket) session.cancelLogin(this._ticket)
       this._ticket = null
-      if (!this._dead) this.setData({ busy: false, navigating: false })
+      if (!this._dead) this.setData({ busy: false, navigating: false, password: '', confirmPassword: '' })
+    },
+    updateField(event) {
+      if (this.data.busy || this.data.navigating || session.snapshot().authenticated) return
+      const field = event.currentTarget.dataset.field
+      if (['username', 'nickname', 'password', 'confirmPassword'].indexOf(field) === -1) return
+      this.setData({ [field]: event.detail.value, message: '', registrationUnknown: false })
+    },
+    switchForm(event) {
+      const mode = event.currentTarget.dataset.mode
+      if (this.data.busy || this.data.navigating || this.data.isMock || session.snapshot().authenticated || ['login', 'register'].indexOf(mode) === -1) return
+      this.cancelAttempt()
+      this.setData({ formMode: mode, message: '', registrationUnknown: false })
+    },
+    register() {
+      if (this._dead || !this._visible || this.data.isMock || this.data.busy || this.data.navigating || session.snapshot().authenticated) return Promise.resolve()
+      const attempt = ++this._attempt
+      const form = { username: this.data.username, nickname: this.data.nickname, password: this.data.password, confirmPassword: this.data.confirmPassword }
+      this.setData({ busy: true, message: '', registrationUnknown: false })
+      return auth.register(form, () => !this._dead && this._visible && attempt === this._attempt).then(receipt => {
+        if (this._dead || !this._visible || attempt !== this._attempt) return
+        this.setData({ formMode: 'login', username: receipt.username, nickname: '', password: '', confirmPassword: '', busy: false, message: '注册成功，请输入密码登录。' })
+      }).catch(error => {
+        if (this._dead || !this._visible || attempt !== this._attempt) return
+        this.setData({ busy: false, registrationUnknown: !!(error && error.outcome === 'unknown'), message: error && error.message || '注册未完成，请稍后重试。' })
+      })
     },
     chooseAccount(event) {
       const index = Number(event.detail.value)
@@ -42,7 +67,7 @@ Page(createScaffold({
       const attempt = ++this._attempt, ticket = session.beginLogin()
       this._ticket = ticket
       this.setData({ busy: true, message: '' })
-      return auth.login(this.data.isMock ? accounts[this.data.accountIndex].id : undefined,
+      return auth.login(this.data.isMock ? accounts[this.data.accountIndex].id : { username: this.data.username, password: this.data.password },
         this.data.isMock ? this.data.scenarios[this.data.scenarioIndex].key : undefined,
         () => !this._dead && this._visible && attempt === this._attempt).then(identity => {
         if (this._dead || !this._visible || attempt !== this._attempt) return
@@ -50,7 +75,7 @@ Page(createScaffold({
         let completed
         try { completed = session.completeLogin(ticket, identity) } finally { this._committing = false }
         this._ticket = null
-        this.setData({ busy: false })
+        this.setData({ busy: false, password: '', confirmPassword: '' })
         if (completed) this.resume()
         else this.setData({ message: '本次登录已失效，请重新确认账号。' })
       }).catch(error => {

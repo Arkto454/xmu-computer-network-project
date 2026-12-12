@@ -45,7 +45,7 @@ function createSettlementService(options) {
     let q
     try {
       const captured = store && store.snapshot()
-      if (!store || store.mode !== 'real' || !captured.authenticated) throw new ServiceError('auth', '请先使用微信登录。')
+      if (!store || store.mode !== 'real' || !captured.authenticated) throw new ServiceError('auth', '请先使用账号登录。')
       if (captured.userId !== userId || !validId(userId)) throw new ServiceError('validation', '当前账号无效，请重新登录。')
       q = queryPage(query)
     } catch (error) { return Promise.reject(error) }

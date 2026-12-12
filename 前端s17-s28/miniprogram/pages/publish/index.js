@@ -116,7 +116,7 @@ Page(createScaffold({
     submit() {
       if (this.locked()) return Promise.resolve()
       const captured = session.snapshot()
-      if (!captured.authenticated || captured.mode !== this.data.mode) { this.setData({ submitMessage: this.data.isMock ? '请先在演示检查中选择账号，再发布模拟任务。' : '请先使用微信登录，再填写和发布任务。' }); return Promise.resolve() }
+      if (!captured.authenticated || captured.mode !== this.data.mode) { this.setData({ submitMessage: this.data.isMock ? '请先在演示检查中选择账号，再发布模拟任务。' : '请先使用账号登录，再填写和发布任务。' }); return Promise.resolve() }
       const checked = validateForm(this.data.form, Date.now(), this.data.mode)
       this.setData({ errors: checked.errors, submitMessage: checked.valid ? '' : '请修改标出的内容，输入已保留。' })
       if (!checked.valid) {

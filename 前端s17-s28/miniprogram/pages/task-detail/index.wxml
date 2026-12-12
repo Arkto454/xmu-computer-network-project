@@ -8,7 +8,7 @@
       <picker range="{{mockScenarios}}" range-key="label" value="{{mockScenarioIndex}}" bindchange="chooseMockScenario"><view class="picker-value space">响应场景：{{mockScenarios[mockScenarioIndex].label}} ▾</view></picker>
     </view>
   </view>
-  <view wx:if="{{pageState === 'auth'}}" class="section"><text>{{message}}</text><button class="primary" bindtap="go" data-page="login">微信登录后查看详情</button></view>
+  <view wx:if="{{pageState === 'auth'}}" class="section"><text>{{message}}</text><button class="primary" bindtap="go" data-page="login">账号登录后查看详情</button></view>
   <page-state wx:if="{{pageState && pageState !== 'auth'}}" state="{{pageState}}" title="{{pageState === 'unavailable' ? '暂时无法查看任务' : ''}}" description="{{message}}" busy="{{isLoading}}" bind:action="reloadDetail" />
   <block wx:if="{{task}}">
     <view class="row space"><status-tag status="{{task.statusText}}" overdue="{{task.overdue}}" /><text class="badge">{{policy.roleLabel}}</text></view>

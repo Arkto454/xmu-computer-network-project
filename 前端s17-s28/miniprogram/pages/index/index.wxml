@@ -39,7 +39,7 @@
   </view>
 
   <text wx:if="{{isRefreshing}}" class="notice" role="status">正在刷新…</text>
-  <view wx:if="{{pageState === 'auth'}}" class="section"><text>真实任务大厅需要微信登录。</text><button class="primary" bindtap="go" data-page="login">微信登录后查看任务</button></view>
+  <view wx:if="{{pageState === 'auth'}}" class="section"><text>真实任务大厅需要账号登录。</text><button class="primary" bindtap="go" data-page="login">账号登录后查看任务</button></view>
   <page-state wx:if="{{pageState && pageState !== 'unavailable' && pageState !== 'auth'}}" state="{{pageState}}"
     action-text="{{pageState === 'empty' ? '去发布任务' : ''}}"
     description="{{pageState === 'empty' ? '当前筛选下暂时没有待接任务。' : ''}}"

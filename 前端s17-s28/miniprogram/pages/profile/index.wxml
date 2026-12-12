@@ -14,8 +14,8 @@
       </view>
       <view class="identity-copy">
         <text class="welcome">{{session.authenticated ? '欢迎回来' : '欢迎来到校园互助'}}</text>
-        <text class="user-name">校园同学</text>
-        <view class="member-status"><view class="status-dot"></view><text>{{session.authenticated ? (profileLoading ? '正在读取账号资料' : profileVerified ? '微信账号已连接' : profileError ? '资料读取失败' : '已登录') : '浏览校园任务'}}</text></view>
+        <text class="user-name">{{displayName || (session.authenticated ? '校园同学' : '未登录')}}</text>
+        <view class="member-status"><view class="status-dot"></view><text>{{session.authenticated ? (profileLoading ? '正在读取账号资料' : profileVerified ? '账号已登录' : profileError ? '资料读取失败' : '已登录') : '浏览校园任务'}}</text></view>
       </view>
     </view>
     <view class="hero-bottom"><text>{{session.authenticated ? '让每一次互助，都更简单。' : '发布需求，也接下身边的小忙。'}}</text></view>

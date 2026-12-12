@@ -37,7 +37,7 @@ Page(createScaffold({
       this.setData(Object.assign({},EMPTY,{isLoading:true}))
       if(!isTaskId(this.data.taskId)){this.setData({pageState:'unavailable',message:'缺少有效任务编号，请返回大厅重新打开。',isLoading:false});return Promise.resolve()}
       const captured=session.snapshot()
-      if(!this.data.isMock&&!captured.authenticated){this.setData({pageState:'auth',message:'请使用微信登录后查看任务。',isLoading:false});return Promise.resolve()}
+      if(!this.data.isMock&&!captured.authenticated){this.setData({pageState:'auth',message:'请使用账号登录后查看任务。',isLoading:false});return Promise.resolve()}
       this.syncClaim()
       return services.tasks.getPublic(this.data.taskId,{userId:captured.authenticated?captured.userId:null}).then(detail=>{
         if(this._dead||!this._visible||requestId!==this._detailSequence||!session.isCurrent(captured))return

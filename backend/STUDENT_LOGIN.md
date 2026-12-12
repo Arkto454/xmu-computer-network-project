@@ -1,3 +1,67 @@
+# 学生注册与账号密码登录
+
+更新日期 2026-12-12，后端版本 0.11.0-SNAPSHOT。学生自行注册，登录通过账号密码完成。前端通过普通 JSON 提交表单，密码入库复用 BCrypt。接口复用现有学生 Bearer 凭据与任务归属检查。
+
+## 当前接口
+
+| 接口 | 请求字段 | 成功结果 |
+| --- | --- | --- |
+| POST /api/student/auth/register | username、nickname、password、confirmPassword | HTTP 201，data 包含 id、username、nickname |
+| POST /api/student/auth/login | username、password | HTTP 200，data 包含 accessToken、tokenType、expiresAt、student |
+| GET /api/student/me | Authorization 请求头 | HTTP 200，data 包含 id、nickname、contact |
+
+注册与登录无需携带凭据。注册成功后由前端引导登录。任务接口继续使用 `Authorization: Bearer <accessToken>`。
+
+注册请求示例使用演示数据。
+
+```json
+{"username":"student_a","nickname":"小李","password":"Course123!","confirmPassword":"Course123!"}
+```
+
+登录请求示例使用演示数据。
+
+```json
+{"username":"student_a","password":"Course123!"}
+```
+
+规则如下。
+
+- 账号为 3—32 位英文字母、数字或下划线。入库统一小写，大小写变体视为同一账号。登录时去掉账号首尾空白。
+- 昵称为 1—64 字符，保存时去掉首尾空白。
+- 注册密码为 8—64 字符，UTF-8 长度最多 72 字节，两次输入必须一致。密码首尾空格保留。
+- 用户名唯一约束处理并发重复注册。重复账号返回 409 / USERNAME_TAKEN，密码不一致返回 400 / PASSWORD_MISMATCH，其他输入问题返回 400 / INVALID_REQUEST。
+- 登录账号不存在、密码错误、账号已禁用，统一返回 401 / LOGIN_FAILED。缺少有效学生凭据访问受保护接口返回 401 / UNAUTHORIZED。
+- 登录成功后的响应沿用原格式，学生资料包含 id、nickname、contact，密码及哈希仅保留在服务端。
+- 凭据沿用默认一小时有效期，同账号重登替换旧凭据，服务重启后重新登录。学生与管理员使用各自的凭据存储。
+
+## 数据兼容和启动
+
+student_user 增加可空 username、password_hash，username 有唯一约束，原 app_id、wechat_openid 调整为可空。账密注册时微信身份留空，学生编号由数据库生成。
+
+StudentSchemaInitializer 在 SQL 初始化完成后、学生身份服务初始化前检查列和唯一索引，按需升级旧表。升级保留已有学生编号、微信身份、资料及任务关联，重复启动可再次执行检查。部署数据库账号需要对该表执行 ALTER 和创建索引的权限。
+
+旧微信账号继续通过原接口使用原学生编号。新注册账号获得新的学生编号，与已有微信账号分别保存，当前版本尚未提供两种身份之间的绑定入口。
+
+账号密码注册登录可独立运行，不依赖 AppID、AppSecret 或微信临时 code。原 POST /api/student/auth/wechat 保留为兼容入口。
+
+在 IDEA 中重新启动 CampusErrandApplication，工作目录设为 backend。使用构建包时运行 target/campus-errand-backend-0.11.0-SNAPSHOT.jar。
+
+## 前端接入
+
+前端已在原登录页接入注册、账号密码登录表单，成功后沿用现有会话和 /api/student/me 查询，并将个人中心昵称绑定到返回资料。接口示例见 requests.http。
+
+## 验证范围
+
+新增 StudentPasswordAuthIntegrationTest 与 StudentSchemaInitializerTest，覆盖注册、哈希存储、无微信登录、重复与并发注册、输入错误、密码字节上限、禁用、重复登录、身份隔离、发布与越权取消，以及旧表重复升级。2026-12-12 全量 Maven verify 成功，189 项中 179 项通过，10 项 Redis 专项因未提供独立环境而跳过，新增上述两类共 10 项测试。随后重编译最终启动包成功。
+
+独立 MySQL 随机库与 18082 端口验证通过，覆盖旧表升级、原学生记录保留、BCrypt 哈希存储、注册和登录、身份查询、重复注册 409、错误密码 401，以及第二次启动和重启后账号登录。临时进程与数据库已清理。结果位于 target/password-auth-mysql-results.json。前端账密表单已接入，并通过页面控制逻辑与真实 HTTP 后端的独立 MySQL 联调。开发者工具实际渲染及手机验收待完成。
+
+---
+
+# 历史记录 2026-11-13 学生微信登录
+
+下面保留原微信登录实施及当时版本的验证记录，当前账号密码接口按上文执行。
+
 # 学生微信登录 后端与隔离测试
 
 实现日期：2026-11-13。当前完成后端代码和隔离测试；尚无真实小程序配置，不能把模拟结果记为真实微信登录成功。

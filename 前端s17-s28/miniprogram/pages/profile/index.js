@@ -23,7 +23,7 @@ Page(createScaffold({
       return auth.getProfile(captured).then(value => {
         if (!this._dead && this._visible && sequence === this._sequence && session.isCurrent(captured)) {
           const candidate = String(value.nickname || '').trim()
-          const name = !candidate || candidate === '微信用户' ? '校园同学' : candidate
+          const name = candidate || '校园同学'
           this.setData({ displayName: name, avatarUrl: profileAvatar.read(captured.userId), avatarInitial: Array.from(name)[0] || '校', profileLoading: false, profileVerified: true })
         }
       }).catch(() => { if (!this._dead && this._visible && sequence === this._sequence && session.isCurrent(captured)) this.setData({ profileError: true, profileLoading: false }) })
@@ -48,7 +48,7 @@ Page(createScaffold({
       if (!session.snapshot().authenticated || this._logoutPending) return
       this._logoutPending = true
       const captured = session.snapshot()
-      wx.showModal({ title: this.data.isMock ? '退出模拟登录？' : '退出当前登录？', content: this.data.isMock ? '旧账号的页面内容和未保存输入会清除。已保存的模拟资料仅在本次运行内保留。' : '将清除本机当前登录和未保存输入。后端凭据仍可能有效，重新使用需要点击微信登录。', confirmText: '退出', success: result => { if (result.confirm && !this._dead && this._visible && session.isCurrent(captured)) session.logout() }, complete: () => { this._logoutPending = false } })
+      wx.showModal({ title: this.data.isMock ? '退出模拟登录？' : '退出当前登录？', content: this.data.isMock ? '旧账号的页面内容和未保存输入会清除。已保存的模拟资料仅在本次运行内保留。' : '退出后可使用账号密码重新登录。', confirmText: '退出', success: result => { if (result.confirm && !this._dead && this._visible && session.isCurrent(captured)) session.logout() }, complete: () => { this._logoutPending = false } })
     }
   }
 }))

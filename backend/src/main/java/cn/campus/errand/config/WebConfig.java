@@ -39,6 +39,7 @@ public class WebConfig implements WebMvcConfigurer {
                 request.setAttribute("currentStudent", studentAuth.authenticate(request.getHeader("Authorization")));
                 return true;
             }
-        }).addPathPatterns("/api/student/**").excludePathPatterns("/api/student/auth/wechat");
+        }).addPathPatterns("/api/student/**").excludePathPatterns("/api/student/auth/wechat",
+                "/api/student/auth/register", "/api/student/auth/login");
     }
 }

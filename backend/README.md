@@ -1,6 +1,8 @@
 # 校园互助跑腿后端
 
-当前版本 0.10.0-SNAPSHOT，已实现身份、任务主流程、交付结算、管理员任务管理、WebSocket 在线提醒和大厅 Redis 缓存。接口与联调说明见[管理员任务管理](../后端设计计划.md#20-第六部分-管理员任务管理)、[在线提醒](../后端设计计划.md#21-第六部分-在线状态提醒与断线恢复)及[大厅缓存](../后端设计计划.md#22-第六部分-任务大厅-redis-缓存)，真实小程序联调等待 AppID、AppSecret 和有效临时 code。
+当前版本 0.11.0-SNAPSHOT，已实现身份、任务主流程、交付结算、管理员任务管理、WebSocket 在线提醒和大厅 Redis 缓存。接口与联调说明见[管理员任务管理](../后端设计计划.md#20-第六部分-管理员任务管理)、[在线提醒](../后端设计计划.md#21-第六部分-在线状态提醒与断线恢复)及[大厅缓存](../后端设计计划.md#22-第六部分-任务大厅-redis-缓存)，真实小程序联调等待 AppID、AppSecret 和有效临时 code。
+
+学生端新增自行注册与账号密码登录，契约和旧库升级说明见 [学生登录说明](STUDENT_LOGIN.md)。账密登录可独立于微信配置运行，前端注册登录表单已接入，真实页面渲染及手机验收待完成。
 
 ## 1 当前实现
 
@@ -76,11 +78,11 @@ application-local.properties   本机私有配置，已被 .gitignore 排除
 
 编译和测试可先使用 IDEA：打开 Maven 工具窗口，确认该项目的 Maven Runner 使用 JDK25，执行 Lifecycle → verify。也可直接运行 CampusErrandApplication，运行配置的工作目录设为 backend，以读取本机配置。
 
-当前可执行 JAR 为 0.10.0-SNAPSHOT，在 PowerShell 中可直接启动。
+当前可执行 JAR 为 0.11.0-SNAPSHOT，在 PowerShell 中可直接启动。
 
 ```powershell
 Set-Location 'D:\计网项目和实验\backend'
-& 'C:\Program Files\Java\jdk-25.0.3\bin\java.exe' -jar .\target\campus-errand-backend-0.10.0-SNAPSHOT.jar
+& 'C:\Program Files\Java\jdk-25.0.3\bin\java.exe' -jar .\target\campus-errand-backend-0.11.0-SNAPSHOT.jar
 ```
 
 上述启动命令明确指定本机 Java 路径，无须修改 Windows 或 IDEA 终端的 Path、JAVA_HOME。队友需替换为自己机器上的 JDK 路径。
@@ -88,7 +90,7 @@ Set-Location 'D:\计网项目和实验\backend'
 默认地址为 http://localhost:8080。若端口被占用：
 
 ```powershell
-& 'C:\Program Files\Java\jdk-25.0.3\bin\java.exe' -jar .\target\campus-errand-backend-0.10.0-SNAPSHOT.jar --server.port=8081
+& 'C:\Program Files\Java\jdk-25.0.3\bin\java.exe' -jar .\target\campus-errand-backend-0.11.0-SNAPSHOT.jar --server.port=8081
 ```
 
 在 IDEA 中可运行单个测试类，或通过 Maven verify 运行全量测试。若要使用终端 Maven，先执行 .\mvnw.cmd -version，确认显示 Java 17 或更高版本，再运行：
